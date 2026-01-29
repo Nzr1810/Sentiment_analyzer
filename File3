@@ -1,0 +1,29 @@
+# sentiment_analyzer.py
+# Simple rule-based sentiment analyzer
+
+POSITIVE_WORDS = [
+    "good", "great", "excellent", "happy", "love", "positive", "wonderful", "amazing"
+]
+
+NEGATIVE_WORDS = [
+    "bad", "terrible", "awful", "sad", "hate", "negative", "poor", "horrible"
+]
+
+def analyze_sentiment(text: str) -> str:
+    text_lower = text.lower()
+
+    positive_hits = sum(word in text_lower for word in POSITIVE_WORDS)
+    negative_hits = sum(word in text_lower for word in NEGATIVE_WORDS)
+
+    if positive_hits > negative_hits:
+        return "positive"
+    elif negative_hits > positive_hits:
+        return "negative"
+    else:
+        return "neutral"
+
+if __name__ == "__main__":
+    sample = "I love this product, it's amazing!"
+    result = analyze_sentiment(sample)
+    print(f"Input: {sample}")
+    print(f"Sentiment: {result}")
